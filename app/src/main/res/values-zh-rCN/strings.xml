@@ -46,6 +46,7 @@
     <string name="spanish">西班牙语</string>
     <string name="simplified_chinese">简体中文</string>
     <string name="traditional_chinese">繁体中文</string>
+    <string name="arabic">阿拉伯语</string>
     <string name="settings">设置</string>
     <string name="follow_system_theme">跟随系统主题</string>
     <string name="follow_system_theme_desc">根据您的系统设置使用浅色或深色主题。</string>
@@ -185,6 +186,12 @@
     <string name="sort_newest">最新</string>
     <string name="sort_price">价格</string>
     <string name="sort_discount">折扣</string>
+    <string name="sort_highest_price_cut">折扣最高</string>
+    <string name="sort_lowest_price">价格最低</string>
+    <string name="sort_release_date">发行日期</string>
+    <string name="sort_most_popular">最受欢迎</string>
+    <string name="sort_metacritic_score">Metacritic 评分</string>
+    <string name="sort_metacritic_user_score">Metacritic 用户评分</string>
     <string name="free_to_keep">免费领取</string>
     <string name="ends_in">%1$s后结束</string>
     <string name="time_left">剩余 %1$s</string>

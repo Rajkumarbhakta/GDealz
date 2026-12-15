@@ -648,7 +648,7 @@ private fun SortMenuButton(
             modifier = Modifier.height(48.dp)
         ) {
             Text(
-                text = selected.value,
+                text = stringResource(selected.labelRes),
                 style = MaterialTheme.typography.labelLargeEmphasized,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -667,7 +667,7 @@ private fun SortMenuButton(
         ) {
             IsThereAnyDealSortingOptions.entries.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(option.value) },
+                    text = { Text(stringResource(option.labelRes)) },
                     trailingIcon = if (option == selected) {
                         { Icon(Icons.Rounded.Check, contentDescription = null) }
                     } else null,

@@ -12,13 +12,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.rkbapps.gdealz.R
 import com.rkbapps.gdealz.models.price.Deals
@@ -77,12 +80,15 @@ fun PriceHistoryChart(points: List<PricePoint>, lowestEver: Double?, end: Long, 
     val low = MaterialTheme.extendedColors.dealContent
     val dotBorder = MaterialTheme.colorScheme.surfaceContainer
     val description = stringResource(R.string.price_chart_description)
+    // Time runs right to left in RTL, matching the mirrored axis labels below.
+    val mirror = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Canvas(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(108.dp)
+                .graphicsLayer { scaleX = if (mirror) -1f else 1f }
                 .semantics { contentDescription = description }
         ) {
             val amounts = points.map { it.amount } + listOfNotNull(lowestEver)

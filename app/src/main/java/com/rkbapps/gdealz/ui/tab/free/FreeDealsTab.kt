@@ -46,7 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -164,8 +164,8 @@ fun FreeDealsTab(
                 .fillMaxSize()
                 .padding(
                     top = paddingValue.calculateTopPadding(),
-                    start = paddingValue.calculateStartPadding(LayoutDirection.Ltr),
-                    end = paddingValue.calculateEndPadding(LayoutDirection.Ltr)
+                    start = paddingValue.calculateStartPadding(LocalLayoutDirection.current),
+                    end = paddingValue.calculateEndPadding(LocalLayoutDirection.current)
                 )
         ) {
 

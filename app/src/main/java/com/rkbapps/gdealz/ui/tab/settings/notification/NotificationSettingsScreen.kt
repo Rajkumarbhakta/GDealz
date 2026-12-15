@@ -22,10 +22,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.OpenInNew
-import androidx.compose.material.icons.filled.Send
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Storefront
-import androidx.compose.material.icons.filled.TrendingDown
+import androidx.compose.material.icons.automirrored.filled.TrendingDown
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -178,7 +178,7 @@ fun NotificationSettingsScreen(
                     text = stringResource(R.string.price_drop_notifications),
                     subText = stringResource(R.string.price_drop_notifications_desc),
                     checked = prefs.priceDropEnabled,
-                    icon = Icons.Default.TrendingDown
+                    icon = Icons.AutoMirrored.Filled.TrendingDown
                 ) { viewModel.updatePriceDropEnabled(it) }
             }
 
@@ -219,7 +219,7 @@ fun NotificationSettingsScreen(
                 TextWithArrow(
                     text = stringResource(R.string.send_test_notification),
                     subText = stringResource(R.string.send_test_notification_desc),
-                    icon = Icons.Default.Send
+                    icon = Icons.AutoMirrored.Filled.Send
                 ) { viewModel.sendTestNotification() }
             }
 
@@ -227,7 +227,7 @@ fun NotificationSettingsScreen(
                 TextWithArrow(
                     text = stringResource(R.string.system_notification_settings),
                     subText = stringResource(R.string.system_notification_settings_desc),
-                    icon = Icons.Default.OpenInNew
+                    icon = Icons.AutoMirrored.Filled.OpenInNew
                 ) {
                     context.startActivity(
                         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)

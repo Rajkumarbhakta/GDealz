@@ -216,7 +216,7 @@ fun FilterBottomSheetExpressive(
                         FilterChip(
                             selected = sort == option,
                             onClick = { sort = option },
-                            label = { Text(option.value) },
+                            label = { Text(stringResource(option.labelRes)) },
                             shape = MaterialTheme.shapes.small,
                             colors = selectedChipColors(),
                         )

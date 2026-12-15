@@ -9,6 +9,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -20,7 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -94,8 +95,8 @@ fun MainScreen(navController: NavHostController){
     ) {
         Column(
             modifier = Modifier.fillMaxSize().padding(
-                start = it.calculateStartPadding(LayoutDirection.Ltr),
-                end = it.calculateStartPadding(LayoutDirection.Ltr),
+                start = it.calculateStartPadding(LocalLayoutDirection.current),
+                end = it.calculateEndPadding(LocalLayoutDirection.current),
                 bottom = if (destination) it.calculateBottomPadding() else 0.dp
             ),
         ) {

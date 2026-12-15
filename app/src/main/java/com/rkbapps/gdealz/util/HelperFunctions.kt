@@ -24,7 +24,8 @@ import java.util.*
 
 fun getStatusFromEndDate(endDateStr: String): Boolean? {
     Log.e("STATUS ",endDateStr)
-    val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
+    // API dates use ASCII digits, so parse with a fixed locale (Arabic may default to Arabic-Indic digits).
+    val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
     dateFormat.timeZone = TimeZone.getDefault()
     return try {
         val endDate = dateFormat.parse(endDateStr)

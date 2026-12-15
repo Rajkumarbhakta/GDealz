@@ -46,6 +46,7 @@
     <string name="spanish">スペイン語</string>
     <string name="simplified_chinese">簡体字中国語</string>
     <string name="traditional_chinese">繁体字中国語</string>
+    <string name="arabic">アラビア語</string>
     <string name="settings">設定</string>
     <string name="follow_system_theme">システムのテーマに従う</string>
     <string name="follow_system_theme_desc">システムの設定に基づいてライトまたはダークテーマを使用します。</string>
@@ -184,6 +185,12 @@
     <string name="sort_newest">新着</string>
     <string name="sort_price">価格</string>
     <string name="sort_discount">割引</string>
+    <string name="sort_highest_price_cut">割引率が高い順</string>
+    <string name="sort_lowest_price">価格が安い順</string>
+    <string name="sort_release_date">発売日</string>
+    <string name="sort_most_popular">人気順</string>
+    <string name="sort_metacritic_score">Metacriticスコア</string>
+    <string name="sort_metacritic_user_score">Metacriticユーザースコア</string>
     <string name="free_to_keep">無料でもらえる</string>
     <string name="ends_in">終了まで %1$s</string>
     <string name="time_left">残り %1$s</string>

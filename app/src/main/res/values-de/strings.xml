@@ -46,6 +46,7 @@
     <string name="spanish">Spanisch</string>
     <string name="simplified_chinese">Vereinfachtes Chinesisch</string>
     <string name="traditional_chinese">Traditionelles Chinesisch</string>
+    <string name="arabic">Arabisch</string>
     <string name="settings">Einstellungen</string>
     <string name="follow_system_theme">System-Theme folgen</string>
     <string name="follow_system_theme_desc">Verwende helles oder dunkles Theme basierend auf deinen Systemeinstellungen.</string>
@@ -184,6 +185,12 @@
     <string name="sort_newest">Neueste</string>
     <string name="sort_price">Preis</string>
     <string name="sort_discount">Rabatt</string>
+    <string name="sort_highest_price_cut">Höchster Rabatt</string>
+    <string name="sort_lowest_price">Niedrigster Preis</string>
+    <string name="sort_release_date">Erscheinungsdatum</string>
+    <string name="sort_most_popular">Am beliebtesten</string>
+    <string name="sort_metacritic_score">Metacritic-Wertung</string>
+    <string name="sort_metacritic_user_score">Metacritic-Nutzerwertung</string>
     <string name="free_to_keep">Gratis behalten</string>
     <string name="ends_in">Endet in %1$s</string>
     <string name="time_left">Noch %1$s</string>

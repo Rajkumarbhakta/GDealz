@@ -495,6 +495,7 @@ fun LanguageItem(
         "ja" -> stringResource(R.string.japanese)
         "ko" -> stringResource(R.string.korean)
         "bn" -> stringResource(R.string.bengali)
+        "ar" -> stringResource(R.string.arabic)
         else -> stringResource(R.string.english)
     }
 

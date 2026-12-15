@@ -265,7 +265,7 @@ fun FilterBottomSheet(
                                             updatedFilters = updatedFilters.copy(sort = it)
                                         }
                                     )
-                                    Text(it.value)
+                                    Text(stringResource(it.labelRes))
                                 }
                             }
                         }

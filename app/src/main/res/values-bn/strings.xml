@@ -46,6 +46,7 @@
     <string name="spanish">স্প্যানিশ</string>
     <string name="simplified_chinese">সরলীকৃত চীনা</string>
     <string name="traditional_chinese">ঐতিহ্যবাহী চীনা</string>
+    <string name="arabic">আরবি</string>
     <string name="settings">সেটিংস</string>
     <string name="follow_system_theme">সিস্টেম থিম অনুসরণ করুন</string>
     <string name="follow_system_theme_desc">সিস্টেম সেটিংসের ওপর ভিত্তি করে লাইট বা ডার্ক থিম ব্যবহার করুন।</string>
@@ -184,6 +185,12 @@
     <string name="sort_newest">নতুন</string>
     <string name="sort_price">দাম</string>
     <string name="sort_discount">ছাড়</string>
+    <string name="sort_highest_price_cut">সর্বোচ্চ ছাড়</string>
+    <string name="sort_lowest_price">সর্বনিম্ন দাম</string>
+    <string name="sort_release_date">প্রকাশের তারিখ</string>
+    <string name="sort_most_popular">সর্বাধিক জনপ্রিয়</string>
+    <string name="sort_metacritic_score">Metacritic স্কোর</string>
+    <string name="sort_metacritic_user_score">Metacritic ব্যবহারকারী স্কোর</string>
     <string name="free_to_keep">চিরকাল আপনার</string>
     <string name="ends_in">শেষ হবে %1$s পরে</string>
     <string name="time_left">%1$s বাকি</string>

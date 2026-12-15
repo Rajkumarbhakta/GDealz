@@ -29,6 +29,7 @@ val appLanguages = listOf(
     Language("bengali", "bn", "বাংলা"),
     Language("schinese", "zh-CN", "简体中文"),
     Language("tchinese", "zh-TW", "繁體中文"),
+    Language("arabic", "ar", "العربية"),
 
 )
 

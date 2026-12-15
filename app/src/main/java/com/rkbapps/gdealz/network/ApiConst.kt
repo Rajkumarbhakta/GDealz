@@ -43,7 +43,8 @@ object ApiConst {
 
     fun getFormattedDate(dateString: String,format:String ="yyyy-MM-dd HH:mm:ss" ): String? {
         return try {
-            val inputFormat = SimpleDateFormat(format, Locale.getDefault())
+            // Parse the API string with a fixed locale; only the output is localized.
+            val inputFormat = SimpleDateFormat(format, Locale.US)
             val date = inputFormat.parse(dateString)
             val outputFormat = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
             date?.let { outputFormat.format(it) } // Safely format if date is not null

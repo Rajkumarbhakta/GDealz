@@ -46,6 +46,7 @@
     <string name="spanish">스페인어</string>
     <string name="simplified_chinese">중국어 간체</string>
     <string name="traditional_chinese">중국어 번체</string>
+    <string name="arabic">아랍어</string>
     <string name="settings">설정</string>
     <string name="follow_system_theme">시스템 테마 따르기</string>
     <string name="follow_system_theme_desc">시스템 설정에 따라 라이트 또는 다크 테마를 사용합니다.</string>
@@ -184,6 +185,12 @@
     <string name="sort_newest">최신</string>
     <string name="sort_price">가격</string>
     <string name="sort_discount">할인</string>
+    <string name="sort_highest_price_cut">할인율 높은 순</string>
+    <string name="sort_lowest_price">낮은 가격순</string>
+    <string name="sort_release_date">출시일</string>
+    <string name="sort_most_popular">인기순</string>
+    <string name="sort_metacritic_score">Metacritic 점수</string>
+    <string name="sort_metacritic_user_score">Metacritic 사용자 점수</string>
     <string name="free_to_keep">무료로 소장</string>
     <string name="ends_in">%1$s 후 종료</string>
     <string name="time_left">%1$s 남음</string>

@@ -46,6 +46,7 @@
     <string name="spanish">Испанский</string>
     <string name="simplified_chinese">Упрощенный китайский</string>
     <string name="traditional_chinese">Традиционный китайский</string>
+    <string name="arabic">Арабский</string>
     <string name="settings">Настройки</string>
     <string name="follow_system_theme">Следовать системной теме</string>
     <string name="follow_system_theme_desc">Использовать светлую или темную тему на основе системных настроек.</string>
@@ -184,6 +185,12 @@
     <string name="sort_newest">Новые</string>
     <string name="sort_price">Цена</string>
     <string name="sort_discount">Скидка</string>
+    <string name="sort_highest_price_cut">Наибольшая скидка</string>
+    <string name="sort_lowest_price">Самая низкая цена</string>
+    <string name="sort_release_date">Дата выхода</string>
+    <string name="sort_most_popular">Самые популярные</string>
+    <string name="sort_metacritic_score">Оценка Metacritic</string>
+    <string name="sort_metacritic_user_score">Оценка пользователей Metacritic</string>
     <string name="free_to_keep">Бесплатно навсегда</string>
     <string name="ends_in">Закончится через %1$s</string>
     <string name="time_left">Осталось %1$s</string>
