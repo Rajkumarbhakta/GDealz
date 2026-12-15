@@ -20,14 +20,19 @@ if (propertiesFile?.exists()==true){
 
 android {
     namespace = "com.rkbapps.gdealz"
-    compileSdk = 37
+    // Compose 1.13+ needs the 37.1 minor SDK; a plain `compileSdk = 37` means 37.0.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.rkbapps.gdealz"
         minSdk = 24
         targetSdk = 37
-        versionCode = 19
-        versionName = "2.0.0"
+        versionCode = 20
+        versionName = "2.0.1"
 
         // build configs
         // secret.properties holds the key already quoted; CI has no such file and passes the raw
