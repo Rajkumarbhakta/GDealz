@@ -347,4 +347,5 @@
     <string name="accent_teal">Sarcelle</string>
     <string name="accent_amber">Ambre</string>
     <string name="accent_rose">Rose</string>
+    <string name="no_app_to_open_link">Aucune application trouvée pour ouvrir ce lien</string>
 </resources>

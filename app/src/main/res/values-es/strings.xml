@@ -347,4 +347,5 @@
     <string name="accent_teal">Verde azulado</string>
     <string name="accent_amber">Ámbar</string>
     <string name="accent_rose">Rosa</string>
+    <string name="no_app_to_open_link">No se encontró ninguna app para abrir este enlace</string>
 </resources>

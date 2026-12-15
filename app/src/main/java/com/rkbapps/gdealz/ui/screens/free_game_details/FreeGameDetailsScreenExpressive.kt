@@ -56,6 +56,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalUriHandler
+import com.rkbapps.gdealz.util.safeOpenUri
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -218,7 +219,7 @@ fun FreeGameDetailsScreenExpressive(
                 hasEnded = hasEnded,
                 onClaim = {
                     try {
-                        uriHandler.openUri(giveaway.openGiveawayUrl)
+                        uriHandler.safeOpenUri(giveaway.openGiveawayUrl, context)
                     } catch (e: Exception) {
                         e.printStackTrace()
                         Toast.makeText(context, R.string.unable_to_open_website, Toast.LENGTH_SHORT)

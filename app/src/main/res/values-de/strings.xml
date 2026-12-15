@@ -347,4 +347,5 @@
     <string name="accent_teal">Petrol</string>
     <string name="accent_amber">Bernstein</string>
     <string name="accent_rose">Rosé</string>
+    <string name="no_app_to_open_link">Keine App zum Öffnen dieses Links gefunden</string>
 </resources>

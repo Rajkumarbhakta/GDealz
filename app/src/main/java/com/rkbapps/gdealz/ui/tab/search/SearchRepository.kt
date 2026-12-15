@@ -67,7 +67,8 @@ class SearchRepository @Inject constructor(
             }
 
             is NetworkResponse.Success<List<SearchResult>> -> {
-                val data = response.value
+                // The lists key rows by game id, and a repeated id crashes LazyColumn.
+                val data = response.value.distinctBy { it.id }
                 if (data.isNotEmpty()) {
                     isThereAnyDealSearchResult.emit(UiState(data = data))
                 } else {

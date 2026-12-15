@@ -286,7 +286,8 @@ private fun ThumbnailStrip(
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        itemsIndexed(imageUrls, key = { _, url -> url }) { index, url ->
+        // Keyed by position: the same screenshot URL can appear twice, and a repeated key crashes LazyRow.
+        itemsIndexed(imageUrls, key = { index, _ -> index }) { index, url ->
             val selected = index == current
             val width by animateDpAsState(if (selected) 56.dp else 34.dp, MaterialTheme.motionScheme.fastSpatialSpec())
             val height by animateDpAsState(if (selected) 40.dp else 34.dp, MaterialTheme.motionScheme.fastSpatialSpec())

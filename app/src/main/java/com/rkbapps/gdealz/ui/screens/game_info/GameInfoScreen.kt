@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import com.rkbapps.gdealz.util.safeOpenUri
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -339,7 +340,7 @@ fun GameInfoScreen(
                                     gamePriceInfo.data?.deals?.forEach { deals ->
                                         DealCard(deals = deals) {
                                             deals.url?.let {
-                                                uriHandler.openUri(it)
+                                                uriHandler.safeOpenUri(it, context)
                                             }
                                         }
                                     }
