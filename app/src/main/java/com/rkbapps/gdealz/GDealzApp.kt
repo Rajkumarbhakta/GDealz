@@ -24,8 +24,12 @@ class GDealzApp() :Application(),Configuration.Provider{
 
     override fun onCreate() {
         super.onCreate()
-        NotificationChannels.createGiveawayChannels(this)
-        appScope.launch { migrateLegacyChannel() }
+        // Off the main thread: reading the channel names from resources has caused startup ANRs
+        // on slow devices. Workers only post after a network fetch, so the channels exist by then.
+        appScope.launch {
+            NotificationChannels.createGiveawayChannels(this@GDealzApp)
+            migrateLegacyChannel()
+        }
         NotificationWorker.scheduleGiveawayWorker(this)
         PriceDropWorker.schedulePriceDropWorker(this)
     }
