@@ -154,9 +154,7 @@ fun SearchTab(
                         item {
                             Spacer(Modifier.height(10.dp))
                         }
-                        items(isThereAnyDealSearchResult.data?:emptyList(), key = {
-                            it.hashCode()
-                        }) { game ->
+                        items(isThereAnyDealSearchResult.data?:emptyList(), key = { it.id }) { game ->
                             SearchItem(game = game) {
                                 navController.navigate(Routes.IsThereAnyDealSteamGameDetails(
                                     gameId = game.id,
