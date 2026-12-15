@@ -306,13 +306,14 @@ private fun TitleBlock(giveaway: Giveaway) {
     }
 }
 
+/** Time left before [endMillis], or null once the offer has ended. */
 @Composable
-private fun countdownText(endMillis: Long, now: Long): String {
+private fun countdownText(endMillis: Long, now: Long): String? {
     val minutes = (endMillis - now) / 60_000
     val days = minutes / (60 * 24)
     val hours = (minutes / 60) % 24
     return when {
-        minutes <= 0 -> stringResource(R.string.giveaway_ended)
+        minutes <= 0 -> null
         days > 0 -> "${stringResource(R.string.duration_days_hours, days, hours)} ${stringResource(R.string.duration_minutes, minutes % 60)}"
         hours > 0 -> stringResource(R.string.duration_hours_minutes, hours, minutes % 60)
         else -> stringResource(R.string.duration_minutes, minutes)
@@ -338,13 +339,17 @@ private fun Countdown(endMillis: Long, publishedMillis: Long?, now: Long) {
             .padding(horizontal = PageSidePadding)
     ) {
         Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            val countdown = countdownText(endMillis, now)
+            // Once the offer is over, "Offer ends in" would read "Offer ends in Ended".
+            if (countdown != null) {
+                Text(
+                    text = stringResource(R.string.offer_ends_in).uppercase(),
+                    style = MaterialTheme.typography.labelLargeEmphasized,
+                    color = gift.giftContent,
+                )
+            }
             Text(
-                text = stringResource(R.string.offer_ends_in).uppercase(),
-                style = MaterialTheme.typography.labelLargeEmphasized,
-                color = gift.giftContent,
-            )
-            Text(
-                text = countdownText(endMillis, now),
+                text = countdown ?: stringResource(R.string.giveaway_ended),
                 style = PriceTextStyles.large.copy(fontSize = 34.sp, lineHeight = 36.sp),
             )
             LinearWavyProgressIndicator(

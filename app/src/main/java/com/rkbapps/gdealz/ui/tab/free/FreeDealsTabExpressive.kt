@@ -268,13 +268,14 @@ internal fun Giveaway.storeName(): String {
     return platforms.firstOrNull { it != "PC" && it != "DRM-Free" } ?: platforms.firstOrNull() ?: ""
 }
 
+/** Time left before [endMillis], or null once the giveaway has ended. */
 @Composable
-private fun remainingText(endMillis: Long, now: Long): String {
+private fun remainingText(endMillis: Long, now: Long): String? {
     val minutes = ((endMillis - now) / 60_000).coerceAtLeast(0)
     val days = minutes / (60 * 24)
     val hours = (minutes / 60) % 24
     return when {
-        minutes <= 0 -> stringResource(R.string.giveaway_ended)
+        minutes <= 0 -> null
         days > 0 -> stringResource(R.string.duration_days_hours, days, hours)
         hours > 0 -> stringResource(R.string.duration_hours_minutes, hours, minutes % 60)
         else -> stringResource(R.string.duration_minutes, minutes)
@@ -411,7 +412,9 @@ private fun LazyListScope.unclaimedItems(
             trailing = {
                 parseApiDate(giveaway.endDate)?.let { end ->
                     Text(
-                        text = stringResource(R.string.time_left, remainingText(end, now)),
+                        // "Ended" stands alone; "%s left" only makes sense while time remains.
+                        text = remainingText(end, now)?.let { stringResource(R.string.time_left, it) }
+                            ?: stringResource(R.string.giveaway_ended),
                         style = MaterialTheme.typography.labelLargeEmphasized,
                         color = MaterialTheme.extendedColors.giftContent,
                     )
@@ -516,7 +519,8 @@ private fun FeaturedGiveaway(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = stringResource(R.string.ends_in, remainingText(end, now)),
+                                text = remainingText(end, now)?.let { stringResource(R.string.ends_in, it) }
+                                    ?: stringResource(R.string.giveaway_ended),
                                 style = MaterialTheme.typography.labelLargeEmphasized
                             )
                             Text(
