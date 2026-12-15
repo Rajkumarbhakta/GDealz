@@ -63,6 +63,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import com.rkbapps.gdealz.util.safeOpenUri
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
@@ -181,7 +182,7 @@ fun SettingsScreen(
                                 icon = ImageVector.vectorResource(R.drawable.github),
                                 colors = IconButtonDefaults.filledIconButtonColors()
                             ) {
-                                uriHandler.openUri("https://github.com/Rajkumarbhakta/GDealz")
+                                uriHandler.safeOpenUri("https://github.com/Rajkumarbhakta/GDealz", context)
                             }
                             CommonFilledIconButton(
                                 icon = Icons.Default.Mail,
@@ -190,7 +191,7 @@ fun SettingsScreen(
                                     contentColor = MaterialTheme.colorScheme.primary
                                 )
                             ) {
-                                uriHandler.openUri("mailto:contact@rkbapps.in")
+                                uriHandler.safeOpenUri("mailto:contact@rkbapps.in", context)
                             }
 
                         }
@@ -201,7 +202,7 @@ fun SettingsScreen(
 
                         Button(
                             onClick = {
-                                uriHandler.openUri("https://github.com/Rajkumarbhakta/GDealz/issues")
+                                uriHandler.safeOpenUri("https://github.com/Rajkumarbhakta/GDealz/issues", context)
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.onPrimary,
@@ -216,7 +217,7 @@ fun SettingsScreen(
 
                         Button(
                             onClick = {
-                                uriHandler.openUri("https://coff.ee/rajkumarbhakta")
+                                uriHandler.safeOpenUri("https://coff.ee/rajkumarbhakta", context)
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.onPrimary,
@@ -331,7 +332,7 @@ fun SettingsScreen(
                     subText = stringResource(R.string.privacy_policy_desc),
                     icon = Icons.Outlined.PrivacyTip
                 ) {
-                    uriHandler.openUri("https://sites.google.com/view/gdealz/home")
+                    uriHandler.safeOpenUri("https://sites.google.com/view/gdealz/home", context)
                 }
             }
             item(key="disclaimer") {

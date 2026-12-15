@@ -343,4 +343,5 @@
     <string name="accent_teal">青色</string>
     <string name="accent_amber">琥珀色</string>
     <string name="accent_rose">玫瑰色</string>
+    <string name="no_app_to_open_link">未找到可打开此链接的应用</string>
 </resources>

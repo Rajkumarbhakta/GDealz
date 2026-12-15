@@ -342,4 +342,5 @@
     <string name="accent_teal">ティール</string>
     <string name="accent_amber">アンバー</string>
     <string name="accent_rose">ローズ</string>
+    <string name="no_app_to_open_link">このリンクを開けるアプリが見つかりません</string>
 </resources>

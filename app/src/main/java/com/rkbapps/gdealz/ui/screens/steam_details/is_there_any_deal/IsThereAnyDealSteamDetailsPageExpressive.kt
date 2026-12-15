@@ -92,6 +92,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
+import com.rkbapps.gdealz.util.safeOpenUri
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -171,7 +172,7 @@ fun IsThereAnyDealSteamDetailsPageExpressive(
 
     val openUrl: (String?) -> Unit = { url ->
         try {
-            url?.let { uriHandler.openUri(it) }
+            url?.let { uriHandler.safeOpenUri(it, context) }
         } catch (e: Exception) {
             e.printStackTrace()
             Toast.makeText(context, R.string.unable_to_open_website, Toast.LENGTH_SHORT).show()

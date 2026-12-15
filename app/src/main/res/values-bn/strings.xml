@@ -347,4 +347,5 @@
     <string name="accent_teal">টিল</string>
     <string name="accent_amber">অ্যাম্বার</string>
     <string name="accent_rose">গোলাপি</string>
+    <string name="no_app_to_open_link">এই লিঙ্কটি খোলার জন্য কোনো অ্যাপ পাওয়া যায়নি</string>
 </resources>

@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import com.rkbapps.gdealz.util.safeOpenUri
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -119,7 +120,7 @@ fun GameInfoScreenExpressive(
 
     val openUrl: (String?) -> Unit = { url ->
         try {
-            url?.let { uriHandler.openUri(it) }
+            url?.let { uriHandler.safeOpenUri(it, context) }
         } catch (e: Exception) {
             e.printStackTrace()
             Toast.makeText(context, R.string.unable_to_open_website, Toast.LENGTH_SHORT).show()

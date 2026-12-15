@@ -65,6 +65,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import com.rkbapps.gdealz.util.safeOpenUri
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -257,41 +258,41 @@ fun SettingsScreenExpressive(
             icon = Icons.Rounded.Coffee,
             title = stringResource(R.string.buy_me_a_coffee),
             summary = stringResource(R.string.support_development),
-            action = RowAction.Link { uriHandler.openUri("https://coff.ee/rajkumarbhakta") }
+            action = RowAction.Link { uriHandler.safeOpenUri("https://coff.ee/rajkumarbhakta", context) }
         ),
         SettingsRow(
             key = "rate",
             icon = Icons.Rounded.Star,
             title = stringResource(R.string.rate_the_app),
             action = RowAction.Link {
-                uriHandler.openUri("https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}")
+                uriHandler.safeOpenUri("https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}", context)
             }
         ),
         SettingsRow(
             key = "issue",
             icon = Icons.Rounded.BugReport,
             title = stringResource(R.string.raise_a_issue),
-            action = RowAction.Link { uriHandler.openUri("https://github.com/Rajkumarbhakta/GDealz/issues") }
+            action = RowAction.Link { uriHandler.safeOpenUri("https://github.com/Rajkumarbhakta/GDealz/issues", context) }
         ),
         SettingsRow(
             key = "source",
             icon = Icons.Rounded.Code,
             title = stringResource(R.string.source_code),
             summary = "GitHub",
-            action = RowAction.Link { uriHandler.openUri("https://github.com/Rajkumarbhakta/GDealz") }
+            action = RowAction.Link { uriHandler.safeOpenUri("https://github.com/Rajkumarbhakta/GDealz", context) }
         ),
         SettingsRow(
             key = "contact",
             icon = Icons.Rounded.Mail,
             title = stringResource(R.string.contact_developer),
             summary = "contact@rkbapps.in",
-            action = RowAction.Link { uriHandler.openUri("mailto:contact@rkbapps.in") }
+            action = RowAction.Link { uriHandler.safeOpenUri("mailto:contact@rkbapps.in", context) }
         ),
         SettingsRow(
             key = "privacy",
             icon = Icons.Rounded.PrivacyTip,
             title = stringResource(R.string.privacy_policy),
-            action = RowAction.Link { uriHandler.openUri("https://sites.google.com/view/gdealz/home") }
+            action = RowAction.Link { uriHandler.safeOpenUri("https://sites.google.com/view/gdealz/home", context) }
         ),
     )
 

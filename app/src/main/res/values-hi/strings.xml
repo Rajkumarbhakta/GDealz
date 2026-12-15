@@ -348,4 +348,5 @@
     <string name="accent_teal">टील</string>
     <string name="accent_amber">एम्बर</string>
     <string name="accent_rose">गुलाबी</string>
+    <string name="no_app_to_open_link">इस लिंक को खोलने के लिए कोई ऐप नहीं मिला</string>
 </resources>

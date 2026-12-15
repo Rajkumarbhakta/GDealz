@@ -67,7 +67,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import com.rkbapps.gdealz.util.safeOpenUri
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -463,6 +465,7 @@ private fun FeaturedGiveaway(
     modifier: Modifier = Modifier,
 ) {
     val uriHandler = LocalUriHandler.current
+    val context = LocalContext.current
     val gift = MaterialTheme.extendedColors
     val end = parseApiDate(giveaway.endDate)
     val published = parseApiDate(giveaway.publishedDate)
@@ -537,7 +540,7 @@ private fun FeaturedGiveaway(
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(
-                        onClick = { uriHandler.openUri(giveaway.openGiveawayUrl) },
+                        onClick = { uriHandler.safeOpenUri(giveaway.openGiveawayUrl, context) },
                         shapes = ButtonDefaults.shapes(),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = gift.giftFill,

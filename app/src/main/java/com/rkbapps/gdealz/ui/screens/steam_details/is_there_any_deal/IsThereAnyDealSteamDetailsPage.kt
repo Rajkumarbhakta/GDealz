@@ -53,6 +53,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import com.rkbapps.gdealz.util.safeOpenUri
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -134,7 +135,7 @@ fun IsThereAnyDealSteamDetailsPage(
                     onClick = {
                         try {
                             steamGameData.data?.data?.website?.let {
-                                uriHandler.openUri(it)
+                                uriHandler.safeOpenUri(it, context)
                             }
                         }catch (e: Exception){
                             e.printStackTrace()
@@ -224,7 +225,7 @@ fun IsThereAnyDealSteamDetailsPage(
                                     ),
                                     onClick = {
                                         try {
-                                            uriHandler.openUri(steamGameData.data?.data?.metacritic?.url ?: "https://www.metacritic.com/")
+                                            uriHandler.safeOpenUri(steamGameData.data?.data?.metacritic?.url ?: "https://www.metacritic.com/", context)
                                         }catch (e: Exception){
                                             Toast.makeText(context, R.string.unable_to_open_website, Toast.LENGTH_SHORT).show()
                                             e.printStackTrace()
@@ -525,7 +526,7 @@ fun IsThereAnyDealSteamDetailsPage(
                                     gamePriceInfo.data?.deals?.forEach { deals ->
                                         DealCard(deals = deals) {
                                             deals.url?.let {
-                                                uriHandler.openUri(it)
+                                                uriHandler.safeOpenUri(it, context)
                                             }
                                         }
                                     }
